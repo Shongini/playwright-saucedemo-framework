@@ -1,60 +1,9 @@
-# Playwright Saucedemo Framework
+# SauceDemo Playwright QA framework
 
-A robust test automation framework built with **Playwright**, **TypeScript**, and **Allure Reports**, designed to test the [Saucedemo](https://www.saucedemo.com/) application.
+Existing Page Object Model and fixture-based UI scenarios for the intentionally public SauceDemo demonstration site. The included demo credentials are publicly provided for that site and must never be treated as production credentials. Do not configure this suite for a real account or service.
 
-## 🚀 Features
+## Local verification
 
-- **Page Object Model (POM):** Clean and maintainable test structure using Page Objects.
-- **TypeScript:** Type-safe test code.
-- **Playwright Test Runner:** Fast, reliable, and modern browser automation.
-- **Allure Reporting:** Detailed test execution reports.
-- **Fixtures:** Reusable test setups and teardowns.
+Use Node.js 24 and run `npm ci --ignore-scripts`, `npm run typecheck`, `npm run test:list`, then `npx --no-install playwright install chromium` and `npm test`. Existing tests use the public SauceDemo endpoint. External availability and browser installation are prerequisites; report blocked executions honestly. Allure results are written locally and ignored, with no automatic artifact publication. The actual existing coverage is UI-only; the previous missing API module reference was removed rather than inventing unsupported coverage.
 
-## 📋 Prerequisites
-
-- [Node.js](https://nodejs.org/) (LTS version recommended)
-- [npm](https://www.npmjs.com/)
-
-## 🛠 Installation
-
-1. Clone the repository:
-   ```bash
-   git clone <repository-url>
-   cd playwright-saucedemo
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Install Playwright browsers:
-   ```bash
-   npx playwright install
-   ```
-
-## 🏃‍♂️ Running Tests
-
-- Run all tests:
-  ```bash
-  npx playwright test
-  ```
-
-- Run tests withheaded mode (for debugging):
-  ```bash
-  npx playwright test --headed
-  ```
-
-- Generate and view Allure report:
-  ```bash
-  npx allure generate allure-results -o allure-report --clean
-  npx allure open allure-report
-  ```
-
-## 📁 Project Structure
-
-- `src/models`: Contains Page Object Model classes.
-- `src/api`: API interaction layers.
-- `src/fixtures`: Custom Playwright fixtures.
-- `tests`: Test specification files.
-- `allure-results`: Generated test report data.
+CI runs the checked-in reproducible lock, type checks and browser tests with read-only repository permissions. It never deploys. The optional Docker image matches the pinned Playwright package and is for trusted demo tests only.
